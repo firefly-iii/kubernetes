@@ -2,6 +2,20 @@ apiVersion: v1
 entries:
   firefly-db:
   - apiVersion: v2
+    created: "2026-12-27T16:10:36.054823049Z"
+    description: Installs a postgres db for Firefly III
+    digest: f8630f9df19b4f7cdbdcf359a37d689dd1905d23fd32be404769555d8e1340e6
+    maintainers:
+    - email: firefly-iii@mor.re
+      name: morremeyer
+    name: firefly-db
+    sources:
+    - https://github.com/firefly-iii/kubernetes/tree/main/charts/firefly-db
+    type: application
+    urls:
+    - https://github.com/firefly-iii/kubernetes/releases/download/firefly-db-0.2.12/firefly-db-0.2.12.tgz
+    version: 0.2.12
+  - apiVersion: v2
     created: "2026-07-16T03:31:48.351088776Z"
     description: Installs a postgres db for Firefly III
     digest: 66af190da647312376fc528fcc1756d0a190fa98df4e9353e264852d7bbe09c3
@@ -136,6 +150,23 @@ entries:
     - https://github.com/firefly-iii/kubernetes/releases/download/firefly-db-0.0.4/firefly-db-0.0.4.tgz
     version: 0.0.4
   firefly-iii:
+  - apiVersion: v2
+    appVersion: 6.7.24
+    created: "2026-12-27T16:10:36.239123971Z"
+    description: Installs Firefly III
+    digest: 2ad362a3fe9612c0c845ca7fe61ee03f2384d3373dfafa17957a8d8f71cf3312
+    home: https://www.firefly-iii.org/
+    icon: https://raw.githubusercontent.com/firefly-iii/firefly-iii/main/.github/assets/img/logo-small.png
+    maintainers:
+    - email: firefly-iii@mor.re
+      name: morremeyer
+    name: firefly-iii
+    sources:
+    - https://github.com/firefly-iii/firefly-iii/
+    type: application
+    urls:
+    - https://github.com/firefly-iii/kubernetes/releases/download/firefly-iii-1.10.3/firefly-iii-1.10.3.tgz
+    version: 1.10.3
   - apiVersion: v2
     appVersion: 6.7.9
     created: "2026-10-23T01:47:03.574071437Z"
@@ -738,6 +769,35 @@ entries:
     - https://github.com/firefly-iii/kubernetes/releases/download/firefly-iii-1.0.1/firefly-iii-1.0.1.tgz
     version: 1.0.1
   firefly-iii-stack:
+  - apiVersion: v2
+    created: "2026-12-27T16:10:36.445561952Z"
+    dependencies:
+    - condition: firefly-db.enabled
+      name: firefly-db
+      repository: file://../firefly-db
+      version: 0.2.12
+    - condition: firefly-iii.enabled
+      name: firefly-iii
+      repository: file://../firefly-iii
+      version: 1.10.3
+    - condition: importer.enabled
+      name: importer
+      repository: file://../importer
+      version: 1.6.2
+    description: Installs Firefly III stack (db, app, importer)
+    digest: 154e1f1b714741c79eb90bf6869e6f7c8a40c15f32f6e9ee4b446e2f608f2bb8
+    home: https://github.com/firefly-iii/kubernetes
+    icon: https://raw.githubusercontent.com/firefly-iii/firefly-iii/main/.github/assets/img/logo-small.png
+    maintainers:
+    - email: firefly-iii@mor.re
+      name: morremeyer
+    name: firefly-iii-stack
+    sources:
+    - https://github.com/firefly-iii/kubernetes
+    type: application
+    urls:
+    - https://github.com/firefly-iii/kubernetes/releases/download/firefly-iii-stack-0.10.3/firefly-iii-stack-0.10.3.tgz
+    version: 0.10.3
   - apiVersion: v2
     created: "2026-07-16T03:31:48.68478664Z"
     dependencies:
@@ -1449,6 +1509,23 @@ entries:
     version: 0.4.1
   importer:
   - apiVersion: v2
+    appVersion: version-2.3.12
+    created: "2026-12-27T16:10:36.621167569Z"
+    description: Deploys the importer chart for Firefly III
+    digest: e721ffd4f7d2503a43becdc3b6b7433a063be538eb4fdfad6b89d6c138b7213e
+    home: https://www.firefly-iii.org/
+    icon: https://raw.githubusercontent.com/firefly-iii/firefly-iii/main/.github/assets/img/logo-small.png
+    maintainers:
+    - email: firefly-iii@mor.re
+      name: morremeyer
+    name: importer
+    sources:
+    - https://github.com/firefly-iii/data-importer
+    type: application
+    urls:
+    - https://github.com/firefly-iii/kubernetes/releases/download/importer-1.6.2/importer-1.6.2.tgz
+    version: 1.6.2
+  - apiVersion: v2
     appVersion: version-2.3.5
     created: "2026-10-24T01:41:51.871368819Z"
     description: Deploys the importer chart for Firefly III
@@ -1668,4 +1745,4 @@ entries:
     urls:
     - https://github.com/firefly-iii/kubernetes/releases/download/importer-1.1.1/importer-1.1.1.tgz
     version: 1.1.1
-generated: "2026-10-24T01:41:51.871488332Z"
+generated: "2026-12-27T16:10:36.622682487Z"
