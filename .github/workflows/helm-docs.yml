@@ -7,19 +7,19 @@ jobs:
   helm-docs:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-go@v5
+    - uses: actions/checkout@v7
+    - uses: actions/setup-go@v7
       with:
         # renovate: go-version
-        go-version: 1.22
+        go-version: 1.27
 
     - name: Install helm-docs
-      run: go install github.com/norwoodj/helm-docs/cmd/helm-docs@latest
+      run: go install github.com/norwoodj/helm-docs/cmd/helm-docs@v1.16.1
 
     - name: regenerate documentation
       run: $HOME/go/bin/helm-docs
 
     - name: Commit updated docs
-      uses: EndBug/add-and-commit@v8
+      uses: EndBug/add-and-commit@v11
       with:
         message: 'docs: regenerate chart README.md'
