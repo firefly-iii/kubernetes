@@ -1,12 +1,12 @@
 # firefly-iii-stack
 
-![Version: 0.10.2](https://img.shields.io/badge/Version-0.10.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.10.3](https://img.shields.io/badge/Version-0.10.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Installs Firefly III stack (db, app, importer)
 **Homepage:** <https://github.com/firefly-iii/kubernetes>
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | morremeyer | <firefly-iii@mor.re> |  |
 ## Source Code
@@ -16,9 +16,9 @@ Installs Firefly III stack (db, app, importer)
 
 | Repository | Name | Version |
 |------------|------|---------|
-| file://../firefly-db | firefly-db | 0.2.11 |
-| file://../firefly-iii | firefly-iii | 1.10.2 |
-| file://../importer | importer | 1.6.1 |
+| file://../firefly-db | firefly-db | 0.2.12 |
+| file://../firefly-iii | firefly-iii | 1.10.3 |
+| file://../importer | importer | 1.6.2 |
 
 ## Upgrading
 
