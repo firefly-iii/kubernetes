@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
       - name: {{ template "firefly-db.fullname" . }}-restore
-        image: alpine:3.13
+        image: alpine:3.25
         imagePullPolicy: IfNotPresent
         envFrom:
         {{- if not .Values.configs.existingSecret }}
